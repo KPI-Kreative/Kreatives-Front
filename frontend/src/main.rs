@@ -31,6 +31,8 @@ async fn main() {
     let app = Router::new()
         .route("/", get(index))
         .route("/:lang", get(index_with_lang))
+        .route("/about", get(about))
+        .route("/:lang/about", get(about_with_lang))
         .route("/products", get(products))
         .route("/:lang/products", get(products_with_lang))
         .route("/demo", get(demo))
@@ -72,6 +74,15 @@ async fn index() -> impl IntoResponse {
 async fn index_with_lang(axum::extract::Path(lang): axum::extract::Path<String>) -> impl IntoResponse {
     let path = format!("frontend/dist/{}/index.html", lang);
     serve_html(&path, "index.html")
+}
+
+async fn about() -> impl IntoResponse {
+    serve_html("frontend/dist/about.html", "about.html")
+}
+
+async fn about_with_lang(axum::extract::Path(lang): axum::extract::Path<String>) -> impl IntoResponse {
+    let path = format!("frontend/dist/{}/about.html", lang);
+    serve_html(&path, "about.html")
 }
 
 async fn products() -> impl IntoResponse {

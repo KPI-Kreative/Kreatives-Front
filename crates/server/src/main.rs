@@ -7,6 +7,7 @@ use axum::{
 use serde_json::json;
 use serde_json::Value;
 use std::sync::Arc;
+use std::path::PathBuf;
 use tower_http::services::ServeDir;
 use tracing::info;
 
@@ -14,7 +15,18 @@ use kreatives_app::data_loader;
 
 #[derive(Clone)]
 pub struct AppState {
-    // Add any shared state here
+    pub root: PathBuf,
+}
+
+fn get_project_root() -> PathBuf {
+    let manifest_dir = env!("CARGO_MANIFEST_DIR");
+    // Go up from crates/server to the project root
+    PathBuf::from(manifest_dir)
+        .parent()
+        .expect("Failed to get parent directory")
+        .parent()
+        .expect("Failed to get project root")
+        .to_path_buf()
 }
 
 #[tokio::main]
@@ -22,11 +34,18 @@ async fn main() {
     tracing_subscriber::fmt::init();
     info!("Starting Kreatives server");
 
-    let state = AppState {};
+    let root = get_project_root();
+    info!("Project root: {:?}", root);
 
-    let serve_dir = ServeDir::new("public");
-    let style_dir = ServeDir::new("style");
-    let data_dir = ServeDir::new("data");
+    let state = AppState {
+        root: root.clone(),
+    };
+
+    let images_dir = ServeDir::new(root.join("public/images"));
+    let js_dir = ServeDir::new(root.join("public/js"));
+    let fonts_dir = ServeDir::new(root.join("public/fonts"));
+    let style_dir = ServeDir::new(root.join("style"));
+    let data_dir = ServeDir::new(root.join("data"));
 
     let app = Router::new()
         .route("/", get(index))
@@ -37,6 +56,8 @@ async fn main() {
         .route("/:lang/demo", get(demo_with_lang))
         .route("/blog", get(blog))
         .route("/:lang/blog", get(blog_with_lang))
+        .route("/about", get(about))
+        .route("/:lang/about", get(about_with_lang))
         .route("/extensions", get(extensions))
         .route("/:lang/extensions", get(extensions_with_lang))
         .route("/mobile-apps", get(mobile_apps))
@@ -50,9 +71,12 @@ async fn main() {
         .route("/health", get(health_check))
         .route("/api/blog-posts", get(get_blog_posts))
         .route("/api/data/:path", get(get_data))
-        .nest_service("/assets", serve_dir)
+        .nest_service("/images", images_dir)
+        .nest_service("/js", js_dir)
+        .nest_service("/fonts", fonts_dir)
         .nest_service("/style", style_dir)
         .nest_service("/data", data_dir)
+        .nest_service("/assets", ServeDir::new(root.join("public")))
         .with_state(Arc::new(state));
 
     let listener = tokio::net::TcpListener::bind("127.0.0.1:3000")
@@ -66,105 +90,158 @@ async fn main() {
         .expect("Server error");
 }
 
-async fn index() -> impl IntoResponse {
-    serve_html("frontend/dist/index.html", "index.html")
+async fn index(state: axum::extract::State<Arc<AppState>>) -> impl IntoResponse {
+    serve_html(&state.root, "frontend/dist/index.html", "index.html")
 }
 
-async fn index_with_lang(axum::extract::Path(lang): axum::extract::Path<String>) -> impl IntoResponse {
+async fn index_with_lang(
+    axum::extract::State(state): axum::extract::State<Arc<AppState>>,
+    axum::extract::Path(lang): axum::extract::Path<String>,
+) -> impl IntoResponse {
     let path = format!("frontend/dist/{}/index.html", lang);
-    serve_html(&path, "index.html")
+    serve_html(&state.root, &path, "index.html")
 }
 
-async fn products() -> impl IntoResponse {
-    serve_html("frontend/dist/products.html", "products.html")
+async fn products(state: axum::extract::State<Arc<AppState>>) -> impl IntoResponse {
+    serve_html(&state.root, "frontend/dist/products.html", "products.html")
 }
 
-async fn products_with_lang(axum::extract::Path(lang): axum::extract::Path<String>) -> impl IntoResponse {
+async fn products_with_lang(
+    axum::extract::State(state): axum::extract::State<Arc<AppState>>,
+    axum::extract::Path(lang): axum::extract::Path<String>,
+) -> impl IntoResponse {
     let path = format!("frontend/dist/{}/products.html", lang);
-    serve_html(&path, "products.html")
+    serve_html(&state.root, &path, "products.html")
 }
 
-async fn demo() -> impl IntoResponse {
-    serve_html("frontend/dist/demo.html", "demo.html")
+async fn demo(state: axum::extract::State<Arc<AppState>>) -> impl IntoResponse {
+    serve_html(&state.root, "frontend/dist/demo.html", "demo.html")
 }
 
-async fn demo_with_lang(axum::extract::Path(lang): axum::extract::Path<String>) -> impl IntoResponse {
+async fn demo_with_lang(
+    axum::extract::State(state): axum::extract::State<Arc<AppState>>,
+    axum::extract::Path(lang): axum::extract::Path<String>,
+) -> impl IntoResponse {
     let path = format!("frontend/dist/{}/demo.html", lang);
-    serve_html(&path, "demo.html")
+    serve_html(&state.root, &path, "demo.html")
 }
 
-async fn blog() -> impl IntoResponse {
-    serve_html("frontend/dist/blog.html", "blog.html")
+async fn blog(state: axum::extract::State<Arc<AppState>>) -> impl IntoResponse {
+    serve_html(&state.root, "frontend/dist/blog.html", "blog.html")
 }
 
-async fn blog_with_lang(axum::extract::Path(lang): axum::extract::Path<String>) -> impl IntoResponse {
+async fn blog_with_lang(
+    axum::extract::State(state): axum::extract::State<Arc<AppState>>,
+    axum::extract::Path(lang): axum::extract::Path<String>,
+) -> impl IntoResponse {
     let path = format!("frontend/dist/{}/blog.html", lang);
-    serve_html(&path, "blog.html")
+    serve_html(&state.root, &path, "blog.html")
 }
 
-async fn extensions() -> impl IntoResponse {
-    serve_html("frontend/dist/extensions.html", "extensions.html")
+async fn about(state: axum::extract::State<Arc<AppState>>) -> impl IntoResponse {
+    serve_html(&state.root, "frontend/dist/about.html", "about.html")
 }
 
-async fn extensions_with_lang(axum::extract::Path(lang): axum::extract::Path<String>) -> impl IntoResponse {
+async fn about_with_lang(
+    axum::extract::State(state): axum::extract::State<Arc<AppState>>,
+    axum::extract::Path(lang): axum::extract::Path<String>,
+) -> impl IntoResponse {
+    let path = format!("frontend/dist/{}/about.html", lang);
+    serve_html(&state.root, &path, "about.html")
+}
+
+async fn extensions(state: axum::extract::State<Arc<AppState>>) -> impl IntoResponse {
+    serve_html(&state.root, "frontend/dist/extensions.html", "extensions.html")
+}
+
+async fn extensions_with_lang(
+    axum::extract::State(state): axum::extract::State<Arc<AppState>>,
+    axum::extract::Path(lang): axum::extract::Path<String>,
+) -> impl IntoResponse {
     let path = format!("frontend/dist/{}/extensions.html", lang);
-    serve_html(&path, "extensions.html")
+    serve_html(&state.root, &path, "extensions.html")
 }
 
-async fn mobile_apps() -> impl IntoResponse {
-    serve_html("frontend/dist/mobile-apps.html", "mobile-apps.html")
+async fn mobile_apps(state: axum::extract::State<Arc<AppState>>) -> impl IntoResponse {
+    serve_html(&state.root, "frontend/dist/mobile-apps.html", "mobile-apps.html")
 }
 
-async fn mobile_apps_with_lang(axum::extract::Path(lang): axum::extract::Path<String>) -> impl IntoResponse {
+async fn mobile_apps_with_lang(
+    axum::extract::State(state): axum::extract::State<Arc<AppState>>,
+    axum::extract::Path(lang): axum::extract::Path<String>,
+) -> impl IntoResponse {
     let path = format!("frontend/dist/{}/mobile-apps.html", lang);
-    serve_html(&path, "mobile-apps.html")
+    serve_html(&state.root, &path, "mobile-apps.html")
 }
 
-async fn data_analytics() -> impl IntoResponse {
-    serve_html("frontend/dist/data-analytics.html", "data-analytics.html")
+async fn data_analytics(state: axum::extract::State<Arc<AppState>>) -> impl IntoResponse {
+    serve_html(&state.root, "frontend/dist/data-analytics.html", "data-analytics.html")
 }
 
-async fn data_analytics_with_lang(axum::extract::Path(lang): axum::extract::Path<String>) -> impl IntoResponse {
+async fn data_analytics_with_lang(
+    axum::extract::State(state): axum::extract::State<Arc<AppState>>,
+    axum::extract::Path(lang): axum::extract::Path<String>,
+) -> impl IntoResponse {
     let path = format!("frontend/dist/{}/data-analytics.html", lang);
-    serve_html(&path, "data-analytics.html")
+    serve_html(&state.root, &path, "data-analytics.html")
 }
 
-async fn sample_contract() -> impl IntoResponse {
-    serve_html("frontend/dist/sample-contract.html", "sample-contract.html")
+async fn sample_contract(state: axum::extract::State<Arc<AppState>>) -> impl IntoResponse {
+    serve_html(&state.root, "frontend/dist/sample-contract.html", "sample-contract.html")
 }
 
-async fn sample_contract_with_lang(axum::extract::Path(lang): axum::extract::Path<String>) -> impl IntoResponse {
+async fn sample_contract_with_lang(
+    axum::extract::State(state): axum::extract::State<Arc<AppState>>,
+    axum::extract::Path(lang): axum::extract::Path<String>,
+) -> impl IntoResponse {
     let path = format!("frontend/dist/{}/sample-contract.html", lang);
-    serve_html(&path, "sample-contract.html")
+    serve_html(&state.root, &path, "sample-contract.html")
 }
 
-async fn sample_contract_pdf() -> impl IntoResponse {
-    serve_html("frontend/dist/sample-contract-pdf.html", "sample-contract-pdf.html")
+async fn sample_contract_pdf(state: axum::extract::State<Arc<AppState>>) -> impl IntoResponse {
+    serve_html(&state.root, "frontend/dist/sample-contract-pdf.html", "sample-contract-pdf.html")
 }
 
-async fn sample_contract_pdf_with_lang(axum::extract::Path(lang): axum::extract::Path<String>) -> impl IntoResponse {
+async fn sample_contract_pdf_with_lang(
+    axum::extract::State(state): axum::extract::State<Arc<AppState>>,
+    axum::extract::Path(lang): axum::extract::Path<String>,
+) -> impl IntoResponse {
     let path = format!("frontend/dist/{}/sample-contract-pdf.html", lang);
-    serve_html(&path, "sample-contract-pdf.html")
+    serve_html(&state.root, &path, "sample-contract-pdf.html")
 }
 
-fn serve_html(path: &str, name: &str) -> Response {
-    match std::fs::read_to_string(path) {
-        Ok(content) => (
-            StatusCode::OK,
-            [(axum::http::header::CONTENT_TYPE, "text/html; charset=utf-8")],
-            content,
-        )
-            .into_response(),
-        Err(_) => (
-            StatusCode::NOT_FOUND,
-            format!("{name} not found"),
-        )
+fn serve_html(root: &PathBuf, path: &str, name: &str) -> Response {
+    // Convert forward slashes to backslashes on Windows for proper path joining
+    let normalized_path = path.replace("/", std::path::MAIN_SEPARATOR_STR);
+    let full_path = root.join(&normalized_path);
+    info!("Attempting to load: {:?}", full_path);
+    
+    match std::fs::read(&full_path) {
+        Ok(bytes) => {
+            // Decode UTF-8, replacing invalid sequences
+            let content = String::from_utf8_lossy(&bytes).into_owned();
+            (
+                StatusCode::OK,
+                [(axum::http::header::CONTENT_TYPE, "text/html; charset=utf-8")],
+                content,
+            )
+                .into_response()
+        }
+        Err(e) => {
+            info!("Error loading {}: {}", name, e);
+            (
+                StatusCode::NOT_FOUND,
+                format!("{name} not found"),
+            )
+            .into_response()
+        }
             .into_response(),
     }
 }
 
-async fn get_blog_posts() -> Result<Json<Value>, ApiError> {
-    match data_loader::load_data("./data/json/blog-posts.json") {
+async fn get_blog_posts(state: axum::extract::State<Arc<AppState>>) -> Result<Json<Value>, ApiError> {
+    let data_path = state.root.join("data/json/blog-posts.json");
+    match data_loader::load_data(data_path.to_str().unwrap()) {
         Ok(data) => Ok(Json(data)),
         Err(e) => {
             eprintln!("Error loading blog posts: {}", e);
@@ -174,11 +251,12 @@ async fn get_blog_posts() -> Result<Json<Value>, ApiError> {
 }
 
 async fn get_data(
+    axum::extract::State(state): axum::extract::State<Arc<AppState>>,
     axum::extract::Path(path): axum::extract::Path<String>,
 ) -> Result<Json<Value>, ApiError> {
-    let data_path = format!("./data/{}", path);
+    let data_path = state.root.join("data").join(&path);
     
-    match data_loader::load_data(&data_path) {
+    match data_loader::load_data(data_path.to_str().unwrap()) {
         Ok(data) => Ok(Json(data)),
         Err(e) => {
             eprintln!("Error loading data: {}", e);
