@@ -1,4 +1,5 @@
 use leptos::*;
+use crate::components::IconPlaceholder;
 
 #[component]
 pub fn Header() -> impl IntoView {
@@ -6,7 +7,11 @@ pub fn Header() -> impl IntoView {
         <header class="header">
             <nav class="navbar">
                 <div class="logo">
-                    <h1>"Kreatives"</h1>
+                    <IconPlaceholder
+                        logo_src=Some("/assets/logo3.png")
+                        class_name="header-logo".to_string()
+                    />
+                    <h1><a href="/" style="color: inherit; text-decoration: none;">"Kreatives"</a></h1>
                 </div>
                 <ul class="nav-links">
                     <li><a href="/">"Home"</a></li>

@@ -25,13 +25,14 @@ async fn main() {
 
     let state = AppState {};
 
-    let serve_dir = ServeDir::new("frontend/dist");
+    let serve_dir = ServeDir::new("frontend/dist/assets");
     let data_dir = ServeDir::new("data");
 
     let app = Router::new()
         .route("/", get(index))
         .route("/products", get(products))
         .route("/demo", get(demo))
+        .route("/blog", get(blog))
         .route("/extensions", get(extensions))
         .route("/mobile-apps", get(mobile_apps))
         .route("/data-analytics", get(data_analytics))
@@ -65,6 +66,10 @@ async fn products() -> impl IntoResponse {
 
 async fn demo() -> impl IntoResponse {
     serve_html("frontend/dist/demo.html", "demo.html")
+}
+
+async fn blog() -> impl IntoResponse {
+    serve_html("frontend/dist/blog.html", "blog.html")
 }
 
 async fn extensions() -> impl IntoResponse {

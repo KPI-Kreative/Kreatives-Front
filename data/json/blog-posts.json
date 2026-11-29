@@ -1,0 +1,52 @@
+{
+  "blog_posts": [
+    {
+      "id": 1,
+      "title": "Getting Started with Leptos",
+      "slug": "getting-started-leptos",
+      "author": "Kreatives Team",
+      "date": "2026-11-20",
+      "created_at": "2026-11-20T10:00:00Z",
+      "updated_at": "2026-11-20T10:00:00Z",
+      "excerpt": "Learn how to build blazing fast web applications with Leptos",
+      "content": "Leptos is a full-stack web framework for building fast, interactive web applications in Rust. In this guide, we'll explore the basics of Leptos and how you can get started building your first application.\n\nLeptos combines the power of Rust's performance with modern web development patterns. It provides a reactive programming model that makes it easy to build complex user interfaces without the headaches of traditional JavaScript frameworks.\n\nKey features of Leptos include:\n- Zero-cost abstractions\n- Fine-grained reactivity\n- Server-side rendering\n- Type-safe templates\n- Excellent performance\n\nWhether you're building a simple landing page or a complex web application, Leptos provides the tools you need to succeed.",
+      "tags": ["leptos", "rust", "web"],
+      "category": "tutorials",
+      "status": "published",
+      "featured": true,
+      "views": 1234
+    },
+    {
+      "id": 2,
+      "title": "Static Site Generation",
+      "slug": "static-site-generation",
+      "author": "Kreatives Team",
+      "date": "2026-11-18",
+      "created_at": "2026-11-18T14:30:00Z",
+      "updated_at": "2026-11-18T14:30:00Z",
+      "excerpt": "Discover why static sites are making a comeback",
+      "content": "Static site generation has experienced a remarkable resurgence in recent years. After decades of being overshadowed by dynamic web applications, static sites are proving their worth once again.\n\nWhat makes static sites so compelling?\n\n1. Performance: Pre-generated HTML files are served instantly with minimal server resources\n2. Security: Without server-side code execution, your site is inherently more secure\n3. Scalability: Static files can be served from anywhere, making global distribution trivial\n4. Reliability: No databases, no backend processes to fail\n5. Developer Experience: Simpler deployment, easier version control\n\nLeptos combined with Rust makes static site generation incredibly powerful, allowing you to leverage Rust's performance while maintaining the simplicity and speed of static hosting.",
+      "tags": ["static", "performance", "web"],
+      "category": "insights",
+      "status": "published",
+      "featured": false,
+      "views": 892
+    },
+    {
+      "id": 3,
+      "title": "Data-Driven Design",
+      "slug": "data-driven-design",
+      "author": "Kreatives Team",
+      "date": "2026-11-15",
+      "created_at": "2026-11-15T09:15:00Z",
+      "updated_at": "2026-11-15T09:15:00Z",
+      "excerpt": "Use structured data to power your website design",
+      "content": "Modern web development is increasingly moving toward data-driven approaches. By separating your content from your presentation layer, you gain flexibility, maintainability, and scalability.\n\nData-driven design means:\n- Storing content in structured formats (JSON, YAML, TOML)\n- Building templates that consume this data\n- Enabling non-technical users to manage content\n- Creating dynamic, responsive interfaces\n\nIn Kreatives, we demonstrate this approach by loading data from multiple formats and using it to populate our pages. This same approach scales beautifully to databases like PostgreSQL, making it trivial to transition from static files to dynamic content when your needs evolve.\n\nBy planning your data structure with SQL in mind from the start, you ensure a smooth transition path as your application grows.",
+      "tags": ["data", "design", "patterns"],
+      "category": "insights",
+      "status": "published",
+      "featured": false,
+      "views": 654
+    }
+  ]
+}

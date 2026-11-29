@@ -5,3 +5,14 @@ resolver = "2"
 [workspace.package]
 version = "0.1.0"
 edition = "2021"
+
+[workspace.metadata.leptos]
+lib-features = ["hydrate"]
+lib-default-features = []
+lib-target-name = "kreatives_front"
+out-dir = "target/site"
+style-file = "frontend/style/main.css"
+
+[[workspace.metadata.leptos.bin-features]]
+name = "kreatives_front"
+required-features = ["ssr"]

@@ -1,5 +1,5 @@
 use leptos::*;
-use crate::components::{Header, Footer};
+use crate::components::{Header, Footer, IconPlaceholder};
 
 #[component]
 pub fn HomePage() -> impl IntoView {
@@ -11,6 +11,13 @@ pub fn HomePage() -> impl IntoView {
                 <section class="hero">
                     <h1>"Welcome to Kreatives"</h1>
                     <p>"A static website built with Leptos and Axum"</p>
+                    
+                    <div style="margin-top: 3rem; display: flex; justify-content: center; gap: 2rem;">
+                        <IconPlaceholder 
+                            logo_src=Some("/assets/logo3.png")
+                            class_name="logo-animated".to_string()
+                        />
+                    </div>
                 </section>
                 
                 <section class="features">
@@ -36,3 +43,4 @@ pub fn HomePage() -> impl IntoView {
         </div>
     }
 }
+
