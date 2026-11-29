@@ -1,18 +1,41 @@
 [workspace]
-members = ["frontend"]
+members = ["crates/app", "crates/frontend", "crates/server"]
 resolver = "2"
 
 [workspace.package]
 version = "0.1.0"
 edition = "2021"
 
+[workspace.dependencies]
+leptos = { version = "0.6", features = ["nightly"] }
+leptos_meta = "0.6"
+leptos_router = "0.6"
+axum = "0.7"
+tokio = { version = "1.40", features = ["full"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tower = "0.4"
+tower-http = { version = "0.5", features = ["fs"] }
+http = "1.0"
+tracing = "0.1"
+tracing-subscriber = "0.3"
+thiserror = "1.0"
+chrono = { version = "0.4", features = ["serde"] }
+uuid = { version = "1.0", features = ["v4", "serde"] }
+wasm-bindgen = "0.2"
+anyhow = "1.0"
+toml = "0.8"
+serde_yaml = "0.9"
+once_cell = "1.20"
+parking_lot = "0.12"
+
 [workspace.metadata.leptos]
 lib-features = ["hydrate"]
 lib-default-features = []
-lib-target-name = "kreatives_front"
+lib-target-name = "kreatives_app"
 out-dir = "target/site"
-style-file = "frontend/style/main.css"
+style-file = "style/main.css"
 
 [[workspace.metadata.leptos.bin-features]]
-name = "kreatives_front"
+name = "kreatives_server"
 required-features = ["ssr"]

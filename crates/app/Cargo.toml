@@ -1,0 +1,22 @@
+[package]
+name = "kreatives_app"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+leptos = { workspace = true }
+leptos_meta = { workspace = true }
+leptos_router = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+wasm-bindgen = { workspace = true }
+anyhow = { workspace = true }
+toml = { workspace = true }
+serde_yaml = { workspace = true }
+once_cell = { workspace = true }
+parking_lot = { workspace = true }
+
+[features]
+hydrate = ["leptos/hydrate"]
+ssr = ["leptos/ssr"]

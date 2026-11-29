@@ -129,7 +129,7 @@ fn BlogCard(post: BlogPost) -> impl IntoView {
             </div>
 
             <a href={format!("/blog/{}", post.slug)} class="read-more">
-                "Read More →"
+                "Read More ..."
             </a>
         </article>
     }

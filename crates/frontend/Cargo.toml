@@ -1,0 +1,14 @@
+[package]
+name = "kreatives_frontend"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+leptos = { workspace = true, features = ["hydrate"] }
+leptos_meta = { workspace = true }
+leptos_router = { workspace = true }
+wasm-bindgen = { workspace = true }
+kreatives_app = { path = "../app", features = ["hydrate"] }
+
+[features]
+default = []
