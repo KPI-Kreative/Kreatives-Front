@@ -53,7 +53,9 @@ jobs:
               shutil.move(html_file, destination)
 
           for directory in ("images", "fonts", "icons", "js"):
-              shutil.copytree(Path("public") / directory, site / directory)
+              source_directory = Path("public") / directory
+              if source_directory.exists():
+                  shutil.copytree(source_directory, site / directory)
           shutil.copytree("style", site / "style")
           shutil.copytree("data", site / "data")
 
