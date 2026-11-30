@@ -10,6 +10,13 @@ body {
   line-height: 1.6;
   color: #2D3E50;
   background-color: #f9f9f9;
+  overflow-x: hidden;
+}
+
+img,
+video,
+iframe {
+  max-width: 100%;
 }
 
 .app {
@@ -973,9 +980,6 @@ body {
       transform: translateY(0) scaleY(1);
     }
   }
-}
-
-
 
   .nav-links {
     gap: 1rem;
@@ -1473,6 +1477,439 @@ body {
 
     .social-links {
       justify-content: center;
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .navbar {
+      padding-inline: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links {
+      flex: 1 1 480px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .product-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .product-card-featured {
+      grid-column: 1 / -1;
+    }
+
+    .founders-grid {
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+  }
+
+  @media (max-width: 768px) {
+    .header {
+      padding: 0.75rem 0;
+    }
+
+    .navbar {
+      padding-inline: 1rem;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .logo-link {
+      flex: 1 1 auto;
+    }
+
+    .logo-k-img {
+      width: 54px;
+      height: 54px;
+    }
+
+    .logo-text-span {
+      font-size: 1.75rem;
+      transform: translateY(5px) translateX(-9px);
+    }
+
+    .language-selector {
+      margin-left: auto;
+    }
+
+    .language-select {
+      min-height: 44px;
+    }
+
+    .nav-links {
+      order: 3;
+      flex: 1 0 100%;
+      width: 100%;
+      gap: 0.5rem;
+      justify-content: center;
+    }
+
+    .nav-links li {
+      flex: 0 1 auto;
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 0.5rem 0.6rem;
+      white-space: nowrap;
+    }
+
+    .hero h1,
+    .products-hero h1,
+    .blog-hero-content h1,
+    .detail-main h1 {
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+
+    .products-hero {
+      background:
+        radial-gradient(circle at 88% 15%, rgba(232, 189, 114, 0.18) 0 70px, transparent 71px),
+        radial-gradient(circle at 88% 15%, transparent 0 112px, rgba(24, 32, 44, 0.06) 113px 114px, transparent 115px);
+    }
+
+    .products-hero h1 {
+      font-size: clamp(2.7rem, 13vw, 4.4rem);
+      line-height: 1;
+    }
+
+    .hero-copy {
+      font-size: 1rem;
+    }
+
+    .product-grid,
+    .features-grid,
+    .demo-grid,
+    .founders-grid,
+    .blog-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .product-card-featured {
+      grid-column: auto;
+    }
+
+    .product-art {
+      height: 220px;
+    }
+
+    .primary-button {
+      justify-content: center;
+      max-width: 100%;
+      min-height: 44px;
+      text-align: center;
+      white-space: normal;
+    }
+
+    .action-row .primary-button {
+      width: 100%;
+    }
+
+    .pdf-select {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .pdf-frame {
+      height: 60vh;
+      min-height: 360px;
+    }
+
+    .founder-image {
+      width: min(200px, 70vw);
+      height: min(200px, 70vw);
+    }
+
+    .footer {
+      padding: 1.5rem 1rem;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .main-content,
+    .demo-main,
+    .detail-main,
+    .blog-content,
+    .product-section {
+      padding-inline: 1rem;
+    }
+
+    .logo-k-img {
+      width: 46px;
+      height: 46px;
+    }
+
+    .logo-text-span {
+      font-size: 1.45rem;
+      transform: translateY(4px) translateX(-8px);
+    }
+
+    .language-select {
+      max-width: 132px;
+      padding-inline: 0.5rem;
+      font-size: 0.8rem;
+    }
+
+    .nav-links {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .nav-links a {
+      text-align: center;
+    }
+
+    .hero {
+      margin-bottom: 2.5rem;
+    }
+
+    .hero h1,
+    .blog-hero-content h1,
+    .detail-main h1,
+    .about-section h2,
+    .intro-content h2,
+    .founders-section h2 {
+      font-size: clamp(1.75rem, 9vw, 2.25rem);
+    }
+
+    .products-hero {
+      min-height: 0;
+      padding: 56px 1rem 48px;
+    }
+
+    .products-hero h1 {
+      font-size: clamp(2.3rem, 12vw, 3.35rem);
+    }
+
+    .product-details,
+    .feature-card,
+    .founder-card,
+    .blog-card,
+    .contract-preview {
+      padding: 1.25rem;
+    }
+
+    .product-art {
+      height: 190px;
+    }
+
+    .blog-hero {
+      padding: 44px 1rem 36px;
+    }
+
+    .blog-card-header,
+    .blog-meta,
+    .product-heading {
+      gap: 0.65rem;
+    }
+
+    .badge {
+      white-space: normal;
+    }
+
+    .footer-content {
+      width: 100%;
+      padding-inline: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .ai-assistant {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 1000;
+    font-family: inherit;
+  }
+
+  .ai-assistant-toggle {
+    width: 58px;
+    height: 58px;
+    margin-left: auto;
+    border: 0;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #D4A574 0%, #C4934A 100%);
+    color: #fff;
+    font-size: 1.5rem;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(45, 62, 80, 0.3);
+  }
+
+  .ai-assistant-toggle:focus-visible,
+  .ai-assistant-close:focus-visible,
+  .ai-assistant-form button:focus-visible,
+  .ai-assistant-form input:focus-visible {
+    outline: 3px solid #FFED4E;
+    outline-offset: 2px;
+  }
+
+  .ai-assistant-panel {
+    width: min(380px, calc(100vw - 2rem));
+    height: min(520px, calc(100vh - 7rem));
+    margin-bottom: 0.75rem;
+    overflow: hidden;
+    border: 1px solid #e2e6eb;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 16px 48px rgba(45, 62, 80, 0.25);
+  }
+
+  .ai-assistant-panel:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ai-assistant-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.9rem 1rem;
+    background: #4A5583;
+    color: #fff;
+  }
+
+  .ai-assistant-header h2 {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .ai-assistant-close {
+    width: 36px;
+    height: 36px;
+    border: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.14);
+    color: #fff;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+
+  .ai-assistant-messages {
+    flex: 1;
+    padding: 1rem;
+    overflow-y: auto;
+    background: #f7f8fa;
+  }
+
+  .ai-assistant-message {
+    width: fit-content;
+    max-width: 88%;
+    margin: 0 0 0.75rem;
+    padding: 0.7rem 0.8rem;
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+    line-height: 1.45;
+  }
+
+  .ai-assistant-message.assistant {
+    background: #fff;
+    color: #2D3E50;
+    border: 1px solid #e2e6eb;
+  }
+
+  .ai-assistant-message.user {
+    margin-left: auto;
+    background: #4A5583;
+    color: #fff;
+  }
+
+  .ai-assistant-message.loading {
+    opacity: 0.7;
+  }
+
+  .ai-assistant-message.error {
+    color: #8b2635;
+    border-color: #e6b9c1;
+  }
+
+  .ai-assistant-form {
+    display: flex;
+    gap: 0.5rem;
+    padding: 0.75rem;
+    border-top: 1px solid #e2e6eb;
+  }
+
+  .ai-assistant-form input {
+    min-width: 0;
+    flex: 1;
+    padding: 0.7rem;
+    border: 1px solid #ccd2db;
+    border-radius: 6px;
+    color: #2D3E50;
+    font: inherit;
+  }
+
+  .ai-assistant-form button {
+    padding: 0.7rem 0.9rem;
+    border: 0;
+    border-radius: 6px;
+    background: #2D3E50;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .ai-assistant-form button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+  }
+
+  .ai-assistant small {
+    display: block;
+    padding: 0 0.75rem 0.65rem;
+    color: #7f8c8d;
+    text-align: right;
+  }
+
+  @media (max-width: 480px) {
+    .ai-assistant {
+      right: 1rem;
+      bottom: 1rem;
+    }
+
+    .ai-assistant-toggle {
+      width: 52px;
+      height: 52px;
+    }
+
+    .ai-assistant-panel {
+      width: calc(100vw - 2rem);
+      height: min(500px, calc(100vh - 6rem));
+    }
+
+    .ai-assistant-form {
+      flex-direction: column;
+    }
+
+    .ai-assistant-form button {
+      min-height: 44px;
     }
   }
 
