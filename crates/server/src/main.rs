@@ -55,7 +55,9 @@ async fn main() {
         .route("/demo", get(demo))
         .route("/:lang/demo", get(demo_with_lang))
         .route("/blog", get(blog))
+        .route("/blog/:slug", get(blog_post))
         .route("/:lang/blog", get(blog_with_lang))
+        .route("/:lang/blog/:slug", get(blog_post_with_lang))
         .route("/about", get(about))
         .route("/:lang/about", get(about_with_lang))
         .route("/extensions", get(extensions))
@@ -68,6 +70,7 @@ async fn main() {
         .route("/:lang/sample-contract", get(sample_contract_with_lang))
         .route("/sample-contract-pdf", get(sample_contract_pdf))
         .route("/:lang/sample-contract-pdf", get(sample_contract_pdf_with_lang))
+        .route("/favicon.ico", get(favicon))
         .route("/health", get(health_check))
         .route("/api/blog-posts", get(get_blog_posts))
         .route("/api/data/:path", get(get_data))
@@ -130,9 +133,21 @@ async fn blog(state: axum::extract::State<Arc<AppState>>) -> impl IntoResponse {
     serve_html(&state.root, "frontend/dist/blog.html", "blog.html")
 }
 
+async fn blog_post(state: axum::extract::State<Arc<AppState>>) -> impl IntoResponse {
+    serve_html(&state.root, "frontend/dist/blog.html", "blog.html")
+}
+
 async fn blog_with_lang(
     axum::extract::State(state): axum::extract::State<Arc<AppState>>,
     axum::extract::Path(lang): axum::extract::Path<String>,
+) -> impl IntoResponse {
+    let path = format!("frontend/dist/{}/blog.html", lang);
+    serve_html(&state.root, &path, "blog.html")
+}
+
+async fn blog_post_with_lang(
+    axum::extract::State(state): axum::extract::State<Arc<AppState>>,
+    axum::extract::Path((lang, _slug)): axum::extract::Path<(String, String)>,
 ) -> impl IntoResponse {
     let path = format!("frontend/dist/{}/blog.html", lang);
     serve_html(&state.root, &path, "blog.html")
@@ -210,6 +225,22 @@ async fn sample_contract_pdf_with_lang(
     serve_html(&state.root, &path, "sample-contract-pdf.html")
 }
 
+async fn favicon(state: axum::extract::State<Arc<AppState>>) -> impl IntoResponse {
+    let full_path = state.root.join("public").join("images").join("logo3.png");
+    match std::fs::read(&full_path) {
+        Ok(bytes) => (
+            StatusCode::OK,
+            [(axum::http::header::CONTENT_TYPE, "image/png")],
+            bytes,
+        )
+            .into_response(),
+        Err(e) => {
+            info!("Error loading favicon: {}", e);
+            (StatusCode::NOT_FOUND, "favicon not found").into_response()
+        }
+    }
+}
+
 fn serve_html(root: &PathBuf, path: &str, name: &str) -> Response {
     // Convert forward slashes to backslashes on Windows for proper path joining
     let normalized_path = path.replace("/", std::path::MAIN_SEPARATOR_STR);
@@ -219,7 +250,23 @@ fn serve_html(root: &PathBuf, path: &str, name: &str) -> Response {
     match std::fs::read(&full_path) {
         Ok(bytes) => {
             // Decode UTF-8, replacing invalid sequences
-            let content = String::from_utf8_lossy(&bytes).into_owned();
+            let mut content = String::from_utf8_lossy(&bytes).into_owned();
+            let favicon_link =
+                r#"<link rel="icon" type="image/png" href="/assets/logo3.png" />"#;
+            content = content
+                .replace("� 2026", "&copy; 2026")
+                .replace("Â© 2026", "&copy; 2026")
+                .replace("© 2026", "&copy; 2026");
+            if !content.contains("rel=\"icon\"") {
+                if content.contains("</head>") {
+                    content = content.replace(
+                        "</head>",
+                        &format!("    {favicon_link}\n</head>"),
+                    );
+                } else {
+                    content.push_str(favicon_link);
+                }
+            }
             (
                 StatusCode::OK,
                 [(axum::http::header::CONTENT_TYPE, "text/html; charset=utf-8")],

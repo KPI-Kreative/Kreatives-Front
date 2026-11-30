@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PÃ¡gina de PDF de contrato de muestra de Kreatives.">
+    <title>Kreatives - PDF de Contrato de Muestra</title>
+    <link rel="stylesheet" href="/style/main.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <nav class="navbar">
+                <a href="/es" class="logo-link"><div class="logo-container"><img src="/images/logo3.png" alt="Kreatives K" class="logo-k-img" /><span class="logo-text-span">reat!ves</span></div></a>
+                <ul class="nav-links">
+                    <li><a href="/es">Inicio</a></li>
+                    <li><a href="/es/products">Productos</a></li>
+                    <li><a class="active" href="/es/demo">Demo</a></li>
+                    <li><a href="/es/blog">Blog</a></li>
+                    <li><a href="/es//about">Acerca de</a></li>
+                </ul>
+                <div class="language-selector">
+                    <select id="language-select" class="language-select">
+                        <option value="en">Global (English)</option>
+                        <option value="fr">FranÃ§ais</option>
+                        <option value="es" selected>EspaÃ±ol</option>
+                    </select>
+                </div>
+</nav>
+        </header>
+
+        <main class="detail-main">
+            <p class="eyebrow">DOCUMENTO DE MUESTRA</p>
+            <h1>PDF de Contrato de Muestra</h1>
+            <p>Elige quÃ© PDF de muestra deseas previsualizar y abrir.</p>
+            <div class="pdf-picker">
+                <label for="pdf-select">Selecciona archivo PDF</label>
+                <select id="pdf-select" class="pdf-select">
+                    <option value="sample-contract">Contrato de TÃ©rminos y Condiciones de Muestra</option>
+                    <option value="terms-of-service">Acuerdo de TÃ©rminos de Servicio</option>
+                </select>
+            </div>
+            <div class="action-row">
+                <a id="download-link" class="primary-button" href="/data/contracts/sample-contract.pdf" download="sample-contract.pdf">Descargar PDF Seleccionado</a>
+                <a id="open-pdf-link" class="primary-button" href="/sample-contract-pdf?doc=sample-contract" target="_blank" rel="noopener noreferrer">Abrir PDF en Nueva PÃ¡gina</a>
+            </div>
+            <section class="pdf-embed">
+                <iframe
+                    id="pdf-frame"
+                    src="/data/contracts/sample-contract.pdf"
+                    title="Vista Previa del PDF del Contrato de Muestra"
+                    class="pdf-frame">
+                </iframe>
+            </section>
+            <section class="contract-preview">
+                <h2>Aspectos Destacados de TÃ©rminos y Condiciones</h2>
+                <p><strong>Partes:</strong> Kreatives Studio y Cliente</p>
+                <p><strong>Alcance:</strong> Servicios de diseÃ±o y desarrollo para iniciativas de productos planificados.</p>
+                <p><strong>TÃ©rmino:</strong> 12 semanas desde la fecha de inicio del proyecto</p>
+                <p><strong>Pago:</strong> 50% por adelantado, 50% en la entrega final</p>
+                <p><strong>Revisiones:</strong> Hasta 3 rondas de revisiÃ³n por entregable.</p>
+                <p><strong>TerminaciÃ³n:</strong> Cualquiera de las partes puede terminar con 14 dÃ­as de notificaciÃ³n escrita.</p>
+            </section>
+            <a class="primary-button" href="/es/demo">Volver a la PÃ¡gina de DemostraciÃ³n</a>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>Â© 2026 Kreatives. Todos los derechos reservados.</p>
+                <div class="social-links"><a href="https://twitter.com" target="_blank">Twitter</a><a href="https://github.com" target="_blank">GitHub</a><a href="https://linkedin.com" target="_blank">LinkedIn</a></div>
+            </div>
+        </footer>
+    </div>
+    <script>
+        (function () {
+            const docs = {
+                "sample-contract": {
+                    url: "/data/contracts/sample-contract.pdf",
+                    filename: "sample-contract.pdf"
+                },
+                "terms-of-service": {
+                    url: "/data/contracts/Terms%20of%20Service%20Agreement.pdf",
+                    filename: "Terms of Service Agreement.pdf"
+                }
+            };
+
+            const select = document.getElementById("pdf-select");
+            const frame = document.getElementById("pdf-frame");
+            const downloadLink = document.getElementById("download-link");
+            const openPdfLink = document.getElementById("open-pdf-link");
+
+            function applySelection(key) {
+                const selected = docs[key] || docs["sample-contract"];
+                frame.src = selected.url;
+                frame.title = "PDF Preview: " + selected.filename;
+                downloadLink.href = selected.url;
+                downloadLink.download = selected.filename;
+                openPdfLink.href = "/sample-contract-pdf?doc=" + encodeURIComponent(key);
+            }
+
+            select.addEventListener("change", function (event) {
+                applySelection(event.target.value);
+            });
+
+            applySelection(select.value);
+        })();
+    </script>
+    <script src="/js/language-selector-redirect.js"></script>    <script src="/js/language-selector.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

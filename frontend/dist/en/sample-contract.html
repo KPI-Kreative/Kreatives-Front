@@ -1,0 +1,124 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kreatives sample contract PDF page.">
+    <title>Kreatives - Sample Contract PDF</title>
+    <link rel="stylesheet" href="/style/main.css">
+</head>
+<body>
+    <div class="app">
+        <header class="header">
+            <nav class="navbar">
+                <a href="/en" class="logo-link"><div class="logo-container"><img src="/images/logo3.png" alt="Kreatives K" class="logo-k-img" /><span class="logo-text-span">reat!ves</span></div></a>
+                <ul class="nav-links">
+                    <li><a href="/en">Home</a></li>
+                    <li><a href="/en/products">Products</a></li>
+                    <li><a class="active" href="/en/demo">Demo</a></li>
+                    <li><a href="/en/blog">Blog</a></li>
+                    <li><a href="/en//about">About</a></li>
+                </ul>
+                <div class="language-selector">
+                    <select id="language-select" class="language-select">
+                        <option value="en">Global (English)</option>
+                        <option value="fr">Français</option>
+                        <option value="es">Español</option>
+                    </select>
+                </div>
+</nav>
+        </header>
+
+        <main class="detail-main">
+            <p class="eyebrow">SAMPLE DOCUMENT</p>
+            <h1>Sample Contract PDF</h1>
+            <p>Choose which sample PDF you want to preview and open.</p>
+            <div class="pdf-picker">
+                <label for="pdf-select">Select PDF file</label>
+                <select id="pdf-select" class="pdf-select">
+                    <option value="sample-contract">Sample Terms and Conditions Contract</option>
+                    <option value="terms-of-service">Terms of Service Agreement</option>
+                </select>
+            </div>
+            <div class="action-row">
+                <a id="download-link" class="primary-button" href="/data/contracts/sample-contract.pdf" download="sample-contract.pdf">Download Selected PDF</a>
+                <a id="open-pdf-link" class="primary-button" href="/sample-contract-pdf?doc=sample-contract" target="_blank" rel="noopener noreferrer">Open PDF in New Page</a>
+            </div>
+            <section class="pdf-embed">
+                <iframe
+                    id="pdf-frame"
+                    src="/data/contracts/sample-contract.pdf"
+                    title="Sample Contract PDF Preview"
+                    class="pdf-frame">
+                </iframe>
+            </section>
+            <section class="contract-preview">
+                <h2>Terms and Conditions Highlights</h2>
+                <p><strong>Parties:</strong> Kreatives Studio and Client</p>
+                <p><strong>Scope:</strong> Design and development services for planned product initiatives.</p>
+                <p><strong>Term:</strong> 12 weeks from project start date</p>
+                <p><strong>Payment:</strong> 50% upfront, 50% on final delivery</p>
+                <p><strong>Revisions:</strong> Up to 3 revision rounds per deliverable.</p>
+                <p><strong>Termination:</strong> Either party may terminate with 14 days written notice.</p>
+            </section>
+            <a class="primary-button" href="/en/demo">Back to Demo Page</a>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>© 2026 Kreatives. All rights reserved.</p>
+                <div class="social-links"><a href="https://twitter.com" target="_blank">Twitter</a><a href="https://github.com" target="_blank">GitHub</a><a href="https://linkedin.com" target="_blank">LinkedIn</a></div>
+            </div>
+        </footer>
+    </div>
+    <script>
+        (function () {
+            const docs = {
+                "sample-contract": {
+                    url: "/data/contracts/sample-contract.pdf",
+                    filename: "sample-contract.pdf"
+                },
+                "terms-of-service": {
+                    url: "/data/contracts/Terms%20of%20Service%20Agreement.pdf",
+                    filename: "Terms of Service Agreement.pdf"
+                }
+            };
+
+            const select = document.getElementById("pdf-select");
+            const frame = document.getElementById("pdf-frame");
+            const downloadLink = document.getElementById("download-link");
+            const openPdfLink = document.getElementById("open-pdf-link");
+
+            function applySelection(key) {
+                const selected = docs[key] || docs["sample-contract"];
+                frame.src = selected.url;
+                frame.title = "PDF Preview: " + selected.filename;
+                downloadLink.href = selected.url;
+                downloadLink.download = selected.filename;
+                openPdfLink.href = "/sample-contract-pdf?doc=" + encodeURIComponent(key);
+            }
+
+            select.addEventListener("change", function (event) {
+                applySelection(event.target.value);
+            });
+
+            applySelection(select.value);
+        })();
+    </script>
+    <script src="/js/language-selector-redirect.js"></script>    <script src="/js/language-selector.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

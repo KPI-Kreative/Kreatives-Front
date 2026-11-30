@@ -1,0 +1,80 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Prepare static site
+        shell: bash
+        run: |
+          test -f frontend/dist/index.html || {
+            echo "frontend/dist/index.html is missing. Commit the static export before deploying."
+            exit 1
+          }
+
+          python3 - <<'PY'
+          import json
+          import shutil
+          from pathlib import Path
+
+          source = Path("frontend/dist")
+          site = Path("_site")
+          shutil.copytree(source, site)
+
+          for html_file in list(site.rglob("*.html")):
+              if html_file.name == "index.html":
+                  continue
+              route = html_file.with_suffix("")
+              destination = route / "index.html"
+              destination.parent.mkdir(parents=True, exist_ok=True)
+              shutil.move(html_file, destination)
+
+          for directory in ("images", "fonts", "icons", "js"):
+              shutil.copytree(Path("public") / directory, site / directory)
+          shutil.copytree("style", site / "style")
+          shutil.copytree("data", site / "data")
+
+          posts = json.loads(Path("data/json/blog-posts.json").read_text(encoding="utf-8"))["blog_posts"]
+          for language in ("", "en", "es", "fr"):
+              prefix = site / language if language else site
+              blog_index = prefix / "blog" / "index.html"
+              if blog_index.exists():
+                  for post in posts:
+                      destination = prefix / "blog" / post["slug"] / "index.html"
+                      destination.parent.mkdir(parents=True, exist_ok=True)
+                      shutil.copy2(blog_index, destination)
+
+          (site / ".nojekyll").touch()
+          PY
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

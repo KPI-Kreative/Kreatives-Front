@@ -26,6 +26,8 @@ Thumbs.db
 # Build artifacts
 dist/
 build/
+!frontend/dist/
+!frontend/dist/**
 
 # Node modules (if using npm scripts)
 node_modules/

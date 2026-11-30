@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PDF-only view for the sample contract.">
+    <title>Kreatives - Sample Contract PDF Viewer</title>
+    <link rel="stylesheet" href="/style/main.css">
+</head>
+<body class="pdf-only-body">
+    <iframe
+        id="pdf-only-frame"
+        src="/data/contracts/sample-contract.pdf"
+        title="Sample Contract PDF"
+        class="pdf-only-frame">
+    </iframe>
+    <script>
+        (function () {
+            const docs = {
+                "sample-contract": {
+                    url: "/data/contracts/sample-contract.pdf",
+                    title: "Sample Terms and Conditions Contract"
+                },
+                "terms-of-service": {
+                    url: "/data/contracts/Terms%20of%20Service%20Agreement.pdf",
+                    title: "Terms of Service Agreement"
+                }
+            };
+
+            const params = new URLSearchParams(window.location.search);
+            const key = params.get("doc") || "sample-contract";
+            const selected = docs[key] || docs["sample-contract"];
+            const frame = document.getElementById("pdf-only-frame");
+
+            frame.src = selected.url;
+            frame.title = selected.title;
+            document.title = "Kreatives - " + selected.title + " Viewer";
+        })();
+    </script>
+    <script src="/js/language-selector.js"></script></body>
+</html>
+
+
+
+
+
+
+
