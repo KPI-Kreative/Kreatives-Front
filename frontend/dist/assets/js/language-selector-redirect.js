@@ -32,13 +32,24 @@ document.addEventListener('DOMContentLoaded', function() {
             currentPage = '/' + pathParts.slice(1).join('/');
         }
         
+        // Normalize path (remove double slashes)
+        currentPage = currentPage.replace(/\/+/g, '/');
+        
         // If we're on the root, make sure it ends with slash or is just /
         if (!currentPage || currentPage === '') {
             currentPage = '/';
         }
         
         // Build new URL with language prefix
-        const newUrl = `/${selectedLang}${currentPage === '/' ? '' : currentPage}`;
+        let newUrl;
+        if (selectedLang === 'en') {
+            newUrl = currentPage === '/' ? '/' : currentPage;
+        } else {
+            newUrl = `/${selectedLang}${currentPage === '/' ? '' : currentPage}`;
+        }
+        
+        // Normalize the final URL to prevent double slashes
+        newUrl = newUrl.replace(/\/+/g, '/');
         
         // Redirect to new language URL
         window.location.href = newUrl;

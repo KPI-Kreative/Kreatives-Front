@@ -369,6 +369,161 @@ iframe {
   transform: translateY(-2px);
 }
 
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  border-radius: 2px;
+  background: transparent;
+  color: #2D3E50;
+  border: 2px solid #2D3E50;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 750;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.secondary-button:hover {
+  background: #2D3E50;
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+/* Home page styles */
+.home-main {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-hero {
+  max-width: 1200px;
+  min-height: 480px;
+  margin: 0 auto;
+  padding: 96px 2rem 88px;
+  width: 100%;
+  background:
+    radial-gradient(circle at 82% 28%, rgba(232, 189, 114, 0.22) 0 110px, transparent 111px),
+    radial-gradient(circle at 82% 28%, transparent 0 176px, rgba(24, 32, 44, 0.06) 177px 178px, transparent 179px);
+}
+
+.home-hero h1 {
+  max-width: 760px;
+  margin: 20px 0 22px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: clamp(3.6rem, 7vw, 6.6rem);
+  line-height: 0.98;
+  letter-spacing: -0.055em;
+  color: #2D3E50;
+}
+
+.home-highlights {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 68px 2rem 96px;
+  width: 100%;
+}
+
+.highlights-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 48px;
+}
+
+.highlights-heading h2 {
+  margin-top: 8px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: clamp(2.2rem, 4vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: #2D3E50;
+}
+
+.highlights-heading > p {
+  max-width: 360px;
+  color: #707989;
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+}
+
+.highlight-card {
+  padding: 32px;
+  border-radius: 8px;
+  background: #f8f9fa;
+  border: 1px solid #e8eaed;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.highlight-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.08);
+}
+
+.highlight-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.highlight-card h3 {
+  margin: 0;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #2D3E50;
+}
+
+.highlight-card p {
+  margin: 0;
+  color: #707989;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.home-cta {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 88px 2rem;
+  width: 100%;
+  text-align: center;
+  background:
+    radial-gradient(circle at 20% 50%, rgba(232, 189, 114, 0.15) 0 100px, transparent 101px),
+    radial-gradient(circle at 80% 80%, rgba(45, 62, 80, 0.08) 0 150px, transparent 151px);
+}
+
+.home-cta h2 {
+  max-width: 600px;
+  margin: 0 auto 16px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  color: #2D3E50;
+}
+
+.home-cta p {
+  max-width: 600px;
+  margin: 0 auto 32px;
+  font-size: 1.1rem;
+  color: #707989;
+  line-height: 1.7;
+}
+
 .product-section {
   max-width: 1200px;
   margin: 0 auto;
@@ -1528,6 +1683,10 @@ iframe {
       grid-column: 1 / -1;
     }
 
+    .highlights-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .founders-grid {
       grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
       gap: 1.5rem;
@@ -1591,6 +1750,31 @@ iframe {
     .detail-main h1 {
       overflow-wrap: anywhere;
       word-break: normal;
+    }
+
+    .home-hero h1 {
+      overflow-wrap: anywhere;
+      word-break: normal;
+    }
+
+    .hero-actions {
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .primary-button,
+    .secondary-button {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .highlights-heading {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .highlights-heading h2 {
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
     }
 
     .products-hero {
@@ -1710,6 +1894,23 @@ iframe {
 
     .products-hero h1 {
       font-size: clamp(2.3rem, 12vw, 3.35rem);
+    }
+
+    .home-hero {
+      min-height: 0;
+      padding: 48px 1rem 40px;
+    }
+
+    .home-hero h1 {
+      font-size: clamp(1.9rem, 10vw, 2.8rem);
+    }
+
+    .highlights-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .hero-actions {
+      flex-direction: column;
     }
 
     .product-details,

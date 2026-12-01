@@ -24,14 +24,16 @@ document.addEventListener('DOMContentLoaded', function() {
       navLinks.forEach(link => {
         let href = link.getAttribute('href');
         if (href) {
-          // Remove any existing language prefix
-          let cleanPath = href.replace(/^\/(en|es|fr)/, '');
+          // Remove any existing language prefix and normalize slashes
+          let cleanPath = href.replace(/^\/(en|es|fr)/, '').replace(/^\/+/, '/');
           
           // Add the new language prefix
           if (lang === 'en') {
-            link.setAttribute('href', cleanPath || '/');
+            link.setAttribute('href', cleanPath === '/' ? '/' : cleanPath);
           } else {
-            link.setAttribute('href', '/' + lang + (cleanPath || ''));
+            // Ensure no double slashes
+            const newHref = '/' + lang + cleanPath;
+            link.setAttribute('href', newHref.replace(/\/+/g, '/'));
           }
         }
       });
