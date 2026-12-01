@@ -620,6 +620,7 @@ iframe {
   background: #fff;
   border: 1px solid #e2e6eb;
   border-radius: 8px;
+  position: relative;
 }
 
 .contract-preview h2 {
@@ -627,8 +628,35 @@ iframe {
   font-size: 1.2rem;
 }
 
+.contract-preview #contract-highlights {
+  position: relative;
+  z-index: 2;
+}
+
 .contract-preview p {
   margin-bottom: 0.55rem;
+}
+
+#contract-highlights p {
+  pointer-events: none;
+}
+
+.contract-highlight-link {
+  display: inline-block;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: #2D3E50;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  pointer-events: auto;
+}
+
+.contract-highlight-link:hover {
+  color: #4A5583;
 }
 
 .pdf-only-body {

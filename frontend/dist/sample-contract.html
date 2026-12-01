@@ -52,14 +52,11 @@
                     class="pdf-frame">
                 </iframe>
             </section>
-            <section class="contract-preview">
+                                    <section class="contract-preview">
                 <h2>Terms and Conditions Highlights</h2>
-                <p><strong>Parties:</strong> Kreatives Studio and Client</p>
-                <p><strong>Scope:</strong> Design and development services for planned product initiatives.</p>
-                <p><strong>Term:</strong> 12 weeks from project start date</p>
-                <p><strong>Payment:</strong> 50% upfront, 50% on final delivery</p>
-                <p><strong>Revisions:</strong> Up to 3 revision rounds per deliverable.</p>
-                <p><strong>Termination:</strong> Either party may terminate with 14 days written notice.</p>
+                <p>These highlights map directly to section headers in the selected document.</p>
+                <p>Click a highlight to jump to that section in the PDF preview.</p>
+                <div id="contract-highlights"></div>
             </section>
             <a class="primary-button" href="/demo">Back to Demo Page</a>
         </main>
@@ -71,16 +68,18 @@
             </div>
         </footer>
     </div>
-    <script>
+            <script>
         (function () {
             const docs = {
                 "sample-contract": {
                     url: "/data/contracts/sample-contract.pdf",
-                    filename: "sample-contract.pdf"
+                    filename: "sample-contract.pdf",
+                    highlights: [{'title': '1. Parties', 'page': 1}, {'title': '2. Scope of Services', 'page': 1}, {'title': '3. Project Term', 'page': 1}, {'title': '4. Payment Terms', 'page': 1}, {'title': '5. Revisions and Change Requests', 'page': 1}, {'title': '6. Intellectual Property', 'page': 1}, {'title': '7. Confidentiality', 'page': 1}, {'title': '8. Termination', 'page': 1}, {'title': '9. Liability', 'page': 1}, {'title': '10. Governing Law', 'page': 1}]
                 },
                 "terms-of-service": {
                     url: "/data/contracts/Terms%20of%20Service%20Agreement.pdf",
-                    filename: "Terms of Service Agreement.pdf"
+                    filename: "Terms of Service Agreement.pdf",
+                    highlights: [{'title': '1. Eligibility and Account Registration', 'page': 1}, {'title': '2. Acceptable Use Policy', 'page': 1}, {'title': '3. Intellectual Property Rights', 'page': 2}, {'title': '4. Payments, Subscriptions, and Refunds', 'page': 2}, {'title': '5. Privacy', 'page': 2}, {'title': '6. Third-Party Links and Services', 'page': 2}, {'title': '7. Termination', 'page': 2}, {'title': '8. Disclaimers ("As-Is" Basis)', 'page': 2}, {'title': '9. Limitation of Liability', 'page': 3}, {'title': '10. Indemnification', 'page': 3}, {'title': '11. Governing Law and Dispute Resolution', 'page': 3}, {'title': '12. Changes to These Terms', 'page': 3}, {'title': '13. Contact Information', 'page': 3}]
                 }
             };
 
@@ -88,14 +87,38 @@
             const frame = document.getElementById("pdf-frame");
             const downloadLink = document.getElementById("download-link");
             const openPdfLink = document.getElementById("open-pdf-link");
+            const highlights = document.getElementById("contract-highlights");
+            let currentDoc = docs["sample-contract"];
+
+            function pdfUrlWithPage(url, page) {
+                return url + "#page=" + page + "&zoom=page-fit";
+            }
+
+            function renderHighlights(items) {
+                highlights.innerHTML = "";
+                items.forEach(function (item) {
+                    const row = document.createElement("p");
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.className = "contract-highlight-link";
+                    button.textContent = "- " + item.title;
+                    button.addEventListener("click", function () {
+                        frame.src = pdfUrlWithPage(currentDoc.url, item.page);
+                    });
+                    row.appendChild(button);
+                    highlights.appendChild(row);
+                });
+            }
 
             function applySelection(key) {
                 const selected = docs[key] || docs["sample-contract"];
-                frame.src = selected.url;
+                currentDoc = selected;
+                frame.src = pdfUrlWithPage(selected.url, 1);
                 frame.title = "PDF Preview: " + selected.filename;
                 downloadLink.href = selected.url;
                 downloadLink.download = selected.filename;
                 openPdfLink.href = "/sample-contract-pdf?doc=" + encodeURIComponent(key);
+                renderHighlights(selected.highlights);
             }
 
             select.addEventListener("change", function (event) {
