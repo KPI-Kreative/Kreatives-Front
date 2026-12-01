@@ -2,40 +2,88 @@
   const language = window.location.pathname.split('/').filter(Boolean)[0];
   const copy = {
     fr: {
-      open: 'Ouvrir l’assistant IA',
+      open: 'Ouvrir l’assistant',
       title: 'Assistant Kreatives',
       close: 'Fermer',
-      greeting: 'Bonjour! Comment puis-je vous aider à découvrir Kreatives?',
+      greeting: 'Bonjour ! Je peux répondre aux questions sur les pages, les produits et le contact.',
       placeholder: 'Posez votre question...',
       send: 'Envoyer',
-      thinking: 'L’assistant réfléchit...',
-      unavailable: 'L’assistant est temporairement indisponible. Réessayez dans un instant.',
-      prompt: 'Répondez en français.'
+      thinking: 'Un instant...',
+      footerLabel: 'Assistant local',
+      fallback: 'Je peux aider avec les pages, les produits, la démo, le blog et le contact. Essayez : "Comment vous contacter ?"'
     },
     es: {
-      open: 'Abrir asistente de IA',
+      open: 'Abrir asistente',
       title: 'Asistente de Kreatives',
       close: 'Cerrar',
-      greeting: '¡Hola! ¿Cómo puedo ayudarte a conocer Kreatives?',
+      greeting: '¡Hola! Puedo responder preguntas sobre páginas, productos y contacto.',
       placeholder: 'Escribe tu pregunta...',
       send: 'Enviar',
-      thinking: 'El asistente está pensando...',
-      unavailable: 'El asistente no está disponible temporalmente. Inténtalo de nuevo pronto.',
-      prompt: 'Responde en español.'
+      thinking: 'Un momento...',
+      footerLabel: 'Asistente local',
+      fallback: 'Puedo ayudar con páginas, productos, demo, blog y contacto. Prueba: "¿Cómo los contacto?"'
     },
     en: {
-      open: 'Open AI assistant',
+      open: 'Open assistant',
       title: 'Kreatives Assistant',
       close: 'Close',
-      greeting: 'Hello! How can I help you learn about Kreatives?',
+      greeting: 'Hello! I can answer questions about pages, products, and contact options.',
       placeholder: 'Ask your question...',
       send: 'Send',
-      thinking: 'The assistant is thinking...',
-      unavailable: 'The assistant is temporarily unavailable. Please try again shortly.',
-      prompt: 'Respond in English.'
+      thinking: 'One moment...',
+      footerLabel: 'Local assistant',
+      fallback: 'I can help with pages, products, demo, blog, and contact. Try: "How do I contact you?"'
     }
   };
   const text = copy[language] || copy.en;
+
+  const routePrefix = language === 'fr' || language === 'es' ? `/${language}` : '';
+  const routes = {
+    products: `${routePrefix}/products`,
+    demo: `${routePrefix}/demo`,
+    blog: `${routePrefix}/blog`,
+    about: `${routePrefix}/about`,
+    contact: 'mailto:hello@kreativity.ca?subject=Website%20Inquiry'
+  };
+  const responsesByLanguage = {
+    fr: {
+      products: `Nos produits planifiés sont : Extensions, Applications Mobiles et Analyse de Données. Voir : ${routes.products}`,
+      demo: `La page démo regroupe tous les aperçus produits. Voir : ${routes.demo}`,
+      blog: `Le blog partage des articles et mises à jour. Voir : ${routes.blog}`,
+      about: `La page À Propos présente notre mission et l'équipe. Voir : ${routes.about}`,
+      contact: `Vous pouvez nous écrire ici : ${routes.contact}`,
+      pricing: 'Les prix ne sont pas publiés pour le moment. Utilisez le bouton "Nous Contacter" pour une demande personnalisée.',
+      greeting: 'Bonjour ! Je peux vous guider sur les pages du site, les produits, la démo, le blog et le contact.'
+    },
+    es: {
+      products: `Nuestros productos planificados son: Extensiones, Apps Móviles y Analítica de Datos. Ver: ${routes.products}`,
+      demo: `La página de demo reúne todas las vistas previas. Ver: ${routes.demo}`,
+      blog: `El blog comparte artículos y novedades. Ver: ${routes.blog}`,
+      about: `La página Acerca de muestra nuestra misión y equipo. Ver: ${routes.about}`,
+      contact: `Puedes escribirnos aquí: ${routes.contact}`,
+      pricing: 'Aún no publicamos precios. Usa el botón "Contáctanos" para solicitar una cotización.',
+      greeting: '¡Hola! Puedo ayudarte con páginas del sitio, productos, demo, blog y contacto.'
+    },
+    en: {
+      products: `Our planned products are: Extensions, Mobile Apps, and Data Analytics. See: ${routes.products}`,
+      demo: `The demo page groups all product previews. See: ${routes.demo}`,
+      blog: `The blog shares articles and updates. See: ${routes.blog}`,
+      about: `The About page explains our mission and team. See: ${routes.about}`,
+      contact: `You can contact us here: ${routes.contact}`,
+      pricing: 'Pricing is not publicly listed yet. Please use the Get in Touch button for a custom inquiry.',
+      greeting: 'Hello! I can help with site pages, products, demo, blog, and contact.'
+    }
+  };
+  const responses = responsesByLanguage[language] || responsesByLanguage.en;
+  const intents = [
+    { key: 'contact', tokens: ['contact', 'email', 'reach', 'touch', 'contacter', 'correo', 'mail', 'hello@'] },
+    { key: 'products', tokens: ['product', 'products', 'extension', 'mobile', 'analytics', 'produit', 'produits', 'aplicaciones', 'datos'] },
+    { key: 'demo', tokens: ['demo', 'preview', 'sample', 'exemple', 'muestra'] },
+    { key: 'blog', tokens: ['blog', 'post', 'article', 'articles'] },
+    { key: 'about', tokens: ['about', 'team', 'mission', 'vision', 'apropos', 'propos', 'acerca', 'equipo'] },
+    { key: 'pricing', tokens: ['price', 'pricing', 'cost', 'quote', 'devis', 'prix', 'costo', 'precio'] },
+    { key: 'greeting', tokens: ['hello', 'hi', 'hey', 'bonjour', 'salut', 'hola'] }
+  ];
 
   const widget = document.createElement('section');
   widget.className = 'ai-assistant';
@@ -56,7 +104,7 @@
         <input id="ai-assistant-input" type="text" maxlength="1000" autocomplete="off" placeholder="${text.placeholder}" required>
         <button type="submit">${text.send}</button>
       </form>
-      <small>Puter AI</small>
+      <small>${text.footerLabel}</small>
     </div>
   `;
   document.body.appendChild(widget);
@@ -68,7 +116,6 @@
   const form = widget.querySelector('.ai-assistant-form');
   const input = form.querySelector('input');
   const submitButton = form.querySelector('button');
-  const history = [];
 
   function setOpen(isOpen) {
     panel.hidden = !isOpen;
@@ -88,20 +135,36 @@
     return message;
   }
 
-  function extractResponse(response) {
-    if (typeof response === 'string') {
-      return response;
+  function normalize(value) {
+    return value
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
+  }
+
+  function getReply(question) {
+    const normalized = normalize(question);
+    let bestKey = '';
+    let bestScore = 0;
+
+    for (const intent of intents) {
+      let score = 0;
+      for (const token of intent.tokens) {
+        if (normalized.includes(token)) {
+          score += 1;
+        }
+      }
+      if (score > bestScore) {
+        bestScore = score;
+        bestKey = intent.key;
+      }
     }
-    if (typeof response?.message?.content === 'string') {
-      return response.message.content;
+
+    if (bestScore === 0 || !responses[bestKey]) {
+      return text.fallback;
     }
-    if (typeof response?.content === 'string') {
-      return response.content;
-    }
-    if (typeof response?.text === 'string') {
-      return response.text;
-    }
-    throw new Error('Unexpected Puter response');
+
+    return responses[bestKey];
   }
 
   toggle.addEventListener('click', function () {
@@ -121,33 +184,20 @@
     }
 
     addMessage(question, 'user');
-    history.push(`Visitor: ${question}`);
     input.value = '';
     input.disabled = true;
     submitButton.disabled = true;
     const loadingMessage = addMessage(text.thinking, 'assistant loading');
 
     try {
-      if (!window.puter?.ai?.chat) {
-        throw new Error('Puter SDK unavailable');
-      }
-
-      const context = [
-        'You are the Kreatives website assistant.',
-        'Kreatives showcases creative technology products: browser/editor extensions, mobile apps, and data analytics.',
-        'Be concise and helpful. Do not invent prices, availability, staff identities, or contact details.',
-        'If a request needs a person, direct the visitor to the Get in Touch button or site contact information.',
-        text.prompt,
-        '',
-        history.slice(-6).join('\n')
-      ].join('\n');
-      const response = extractResponse(await window.puter.ai.chat(context));
-      history.push(`Assistant: ${response}`);
-      loadingMessage.textContent = response;
+      await new Promise(function (resolve) {
+        setTimeout(resolve, 200);
+      });
+      loadingMessage.textContent = getReply(question);
       loadingMessage.classList.remove('loading');
     } catch (error) {
-      console.error('Kreatives AI assistant error:', error);
-      loadingMessage.textContent = text.unavailable;
+      console.error('Kreatives local assistant error:', error);
+      loadingMessage.textContent = text.fallback;
       loadingMessage.classList.remove('loading');
       loadingMessage.classList.add('error');
     } finally {
