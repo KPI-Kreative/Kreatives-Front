@@ -70,28 +70,14 @@
     </div>
             <script>
         (function () {
-            const docs = {
-                "sample-contract": {
-                    url: "/data/contracts/sample-contract.pdf",
-                    filename: "sample-contract.pdf",
-                    title: "Sample Terms and Conditions Highlights",
-                    highlights: [{'title': '1. Parties', 'page': 1}, {'title': '2. Scope of Services', 'page': 1}, {'title': '3. Project Term', 'page': 1}, {'title': '4. Payment Terms', 'page': 1}, {'title': '5. Revisions and Change Requests', 'page': 1}, {'title': '6. Intellectual Property', 'page': 1}, {'title': '7. Confidentiality', 'page': 1}, {'title': '8. Termination', 'page': 1}, {'title': '9. Liability', 'page': 1}, {'title': '10. Governing Law', 'page': 1}]
-                },
-                "terms-of-service": {
-                    url: "/data/contracts/Terms%20of%20Service%20Agreement.pdf",
-                    filename: "Terms of Service Agreement.pdf",
-                    title: "Terms of Service Highlights",
-                    highlights: [{'title': '1. Eligibility and Account Registration', 'page': 1}, {'title': '2. Acceptable Use Policy', 'page': 1}, {'title': '3. Intellectual Property Rights', 'page': 2}, {'title': '4. Payments, Subscriptions, and Refunds', 'page': 2}, {'title': '5. Privacy', 'page': 2}, {'title': '6. Third-Party Links and Services', 'page': 2}, {'title': '7. Termination', 'page': 2}, {'title': '8. Disclaimers ("As-Is" Basis)', 'page': 2}, {'title': '9. Limitation of Liability', 'page': 3}, {'title': '10. Indemnification', 'page': 3}, {'title': '11. Governing Law and Dispute Resolution', 'page': 3}, {'title': '12. Changes to These Terms', 'page': 3}, {'title': '13. Contact Information', 'page': 3}]
-                }
-            };
-
             const select = document.getElementById("pdf-select");
             const frame = document.getElementById("pdf-frame");
             const downloadLink = document.getElementById("download-link");
             const openPdfLink = document.getElementById("open-pdf-link");
             const highlights = document.getElementById("contract-highlights");
             const highlightsTitle = document.getElementById("highlights-title");
-            let currentDoc = docs["sample-contract"];
+            let docs = {};
+            let currentDoc = null;
 
             function pdfUrlWithPage(url, page) {
                 return url + "#page=" + page + "&zoom=page-fit";
@@ -99,6 +85,10 @@
 
             function renderHighlights(doc) {
                 highlights.innerHTML = "";
+                if (!doc.highlights || doc.highlights.length === 0) {
+                    highlights.innerHTML = "<p>No highlights available for this document.</p>";
+                    return;
+                }
                 doc.highlights.forEach(function (item) {
                     const row = document.createElement("p");
                     const button = document.createElement("button");
@@ -115,6 +105,10 @@
 
             function applySelection(key) {
                 const selected = docs[key] || docs["sample-contract"];
+                if (!selected) {
+                    console.error("Document not found:", key);
+                    return;
+                }
                 currentDoc = selected;
                 frame.src = pdfUrlWithPage(selected.url, 1);
                 frame.title = "PDF Preview: " + selected.filename;
@@ -125,11 +119,24 @@
                 renderHighlights(selected);
             }
 
-            select.addEventListener("change", function (event) {
-                applySelection(event.target.value);
-            });
-
-            applySelection(select.value);
+            fetch("/data/contracts/contract-metadata.json")
+                .then(function (response) {
+                    if (!response.ok) {
+                        throw new Error("Failed to load contract metadata");
+                    }
+                    return response.json();
+                })
+                .then(function (metadata) {
+                    docs = metadata;
+                    select.addEventListener("change", function (event) {
+                        applySelection(event.target.value);
+                    });
+                    applySelection(select.value);
+                })
+                .catch(function (error) {
+                    console.error("Error loading contracts:", error);
+                    highlights.innerHTML = "<p>Error loading contract highlights. Please refresh the page.</p>";
+                });
         })();
     </script>
     <script src="/js/language-selector.js"></script>    <script src="/js/ai-assistant.js"></script>

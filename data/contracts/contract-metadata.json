@@ -1,0 +1,39 @@
+{
+  "sample-contract": {
+    "url": "/data/contracts/sample-contract.pdf",
+    "filename": "sample-contract.pdf",
+    "title": "Sample Terms and Conditions Highlights",
+    "highlights": [
+      {"title": "1. Parties", "page": 1},
+      {"title": "2. Scope of Services", "page": 1},
+      {"title": "3. Project Term", "page": 1},
+      {"title": "4. Payment Terms", "page": 1},
+      {"title": "5. Revisions and Change Requests", "page": 1},
+      {"title": "6. Intellectual Property", "page": 1},
+      {"title": "7. Confidentiality", "page": 1},
+      {"title": "8. Termination", "page": 1},
+      {"title": "9. Liability", "page": 1},
+      {"title": "10. Governing Law", "page": 1}
+    ]
+  },
+  "terms-of-service": {
+    "url": "/data/contracts/Terms%20of%20Service%20Agreement.pdf",
+    "filename": "Terms of Service Agreement.pdf",
+    "title": "Terms of Service Highlights",
+    "highlights": [
+      {"title": "1. Eligibility and Account Registration", "page": 1},
+      {"title": "2. Acceptable Use Policy", "page": 1},
+      {"title": "3. Intellectual Property Rights", "page": 2},
+      {"title": "4. Payments, Subscriptions, and Refunds", "page": 2},
+      {"title": "5. Privacy", "page": 2},
+      {"title": "6. Third-Party Links and Services", "page": 2},
+      {"title": "7. Termination", "page": 2},
+      {"title": "8. Disclaimers (\"As-Is\" Basis)", "page": 2},
+      {"title": "9. Limitation of Liability", "page": 3},
+      {"title": "10. Indemnification", "page": 3},
+      {"title": "11. Governing Law and Dispute Resolution", "page": 3},
+      {"title": "12. Changes to These Terms", "page": 3},
+      {"title": "13. Contact Information", "page": 3}
+    ]
+  }
+}
